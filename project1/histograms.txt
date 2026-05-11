@@ -1,0 +1,30 @@
+HISTOGRAMS OF AGES (10 bins)
+====================================
+
+EQUI-WIDTH HISTOGRAM
+Bin 1: [0.00, 8.00) = 445 values
+Bin 2: [8.00, 16.00) = 132 values
+Bin 3: [16.00, 24.00) = 1797 values
+Bin 4: [24.00, 32.00) = 2337 values
+Bin 5: [32.00, 40.00) = 1748 values
+Bin 6: [40.00, 48.00) = 1615 values
+Bin 7: [48.00, 56.00) = 1208 values
+Bin 8: [56.00, 64.00) = 473 values
+Bin 9: [64.00, 72.00) = 253 values
+Bin 10: [72.00, 80.00) = 96 values
+
+Total values: 10104
+
+EQUI-DEPTH HISTOGRAM
+Bin 1: [0, 18) = 1010 values
+Bin 2: [18, 22) = 1010 values
+Bin 3: [22, 26) = 1010 values
+Bin 4: [26, 29) = 1010 values
+Bin 5: [29, 33) = 1010 values
+Bin 6: [33, 37) = 1010 values
+Bin 7: [37, 42) = 1010 values
+Bin 8: [42, 48) = 1010 values
+Bin 9: [48, 54) = 1010 values
+Bin 10: [54, 80) = 1014 values
+
+Total values: 10104
