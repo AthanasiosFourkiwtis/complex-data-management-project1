@@ -1,30 +1,20 @@
-# MYE-041 — Project 1: Histograms & Semi-join
+# Complex Data Management, Project 1: Histograms & Semi-join
 
-First project for **MYE-041 Complex Data Management** (CSE, University of Ioannina).
+First project for the Complex Data Management course (CSE, University of Ioannina).
 
 ## What the assignment asks
 
-Two independent exercises:
-
-1. **Histograms.** Build equi-width and equi-depth histograms over a column of ages, and then use only the histograms (not the raw data) to estimate how many values fall in a range `[a, b]`. Compare the estimate against the real count and see which histogram type does better.
-2. **Semi-join.** Implement semi-join and anti-semi-join with two different techniques (sort-merge and hash), and then use a semi-join on real flight data (OpenFlights) to answer a question like "which airports are served by aircraft type X". There's also a small demo of three-way joins.
+There are two independent exercises. The first one is about histograms: build equi-width and equi-depth histograms over a column of ages, and then use only the histograms, not the raw data, to estimate how many values fall inside a range. The estimate gets compared against the real count to see which histogram type does better. The second one is about semi-joins: implement semi-join and anti-semi-join with two different techniques, sort-merge and hash, and then use a semi-join on real flight data from OpenFlights to answer a question like which airports are served by aircraft type X. There is also a small demo of three-way joins at the end.
 
 ## How I solved it
 
-**Exercise 1.** For the equi-width histogram I split the range `[min, max]` into 10 bins of equal width and count how many ages land in each one. For the equi-depth one I sort the values and cut them so every bin holds (roughly) the same number of items — the bin boundaries end up wherever the data is dense. The last bin takes whatever is left over from the integer division.
+For the histograms, the equi-width one splits the range from min to max into 10 bins of equal width and counts how many ages land in each. The equi-depth one sorts the values and cuts them so that every bin holds roughly the same number of items, which means the bin boundaries end up wherever the data is dense. The last bin absorbs whatever is left over from the integer division. The estimation script works with the classic uniformity assumption: inside a bin I assume the values are spread evenly, so if the query range overlaps 40% of a bin I count 40% of that bin's items, sum this over all the bins the range touches, and compare with the real count. It prints the absolute and the percentage error for both histograms, and usually equi-depth wins because its bins adapt to where the data actually is.
 
-For the estimation (`1_2`) the idea is the classic uniformity assumption: inside a bin I assume the values are spread evenly, so if the query range overlaps 40% of a bin, I count 40% of that bin's items. I sum this over all the bins the range touches and compare with the real count, printing the absolute and the percentage error for both histograms. Usually equi-depth wins, because its bins adapt to where the data actually is.
-
-**Exercise 2.** The sort-merge version sorts both relations on the join key and walks them with two pointers, advancing whichever side is behind — so each side gets scanned once after sorting. The hash version throws the keys of S into a set and keeps every tuple of R whose key is in the set. Anti-semi-join is just the complement: keep the R tuples that did *not* match. For the flights question (`2_2`) I first filter the routes by aircraft type and then semi-join the airports with the filtered routes on the airport code, which gives exactly the airports that serve that aircraft. I went with sort-merge there since the data comes as plain text files anyway.
+For the semi-joins, the sort-merge version sorts both relations on the join key and walks them with two pointers, advancing whichever side is behind, so after the sorting each side gets scanned exactly once. The hash version throws the keys of S into a set and keeps every tuple of R whose key is in the set. Anti-semi-join is just the complement, keep the R tuples that did not match. For the flights question I first filter the routes by aircraft type and then semi-join the airports with the filtered routes on the airport code, which gives exactly the airports serving that aircraft.
 
 ## What's in here
 
-- `1_1_histograms.py`, `1_2_histograms.py` — histograms (Exercise 1)
-- `2_1_semijoin.py`, `2_2_semijoin.py`, `2_3_semijoin.py` — semi-join stuff (Exercise 2)
-- `airports.dat.txt`, `routes.dat.txt` — input data (OpenFlights)
-- `final_general.dat`, `final_general.col.txt` — extra data
-- `Anafora_ask1.pdf` — my report
-- `Assignment-1.pdf` — the assignment description
+The two histogram scripts are `1_1_histograms.py` and `1_2_histograms.py`, and the semi-join ones are `2_1_semijoin.py`, `2_2_semijoin.py` and `2_3_semijoin.py`. The input data comes from OpenFlights (`airports.dat.txt` and `routes.dat.txt`) plus the age data in `final_general.dat`. My report is `Anafora_ask1.pdf` and the assignment description is `Assignment-1.pdf`.
 
 ## How to run
 
@@ -34,46 +24,27 @@ Everything runs from inside `project1/`, that's where the data files are:
 cd project1
 ```
 
-### Exercise 1 — Histograms
-
-**1.1** Builds the two histograms of ages (10 bins) from `final_general.dat` and saves them to `histograms.txt`:
+The first script builds the two histograms of ages (10 bins) from `final_general.dat` and saves them to `histograms.txt`:
 
 ```bash
 python 1_1_histograms.py
 ```
 
-**1.2** Estimates how many ages fall in `[a, b]` using the histograms and compares with the real count. You have to run `1_1` first:
+The second one estimates how many ages fall in a range and compares with the real count. You have to run the first one before it:
 
 ```bash
-python 1_2_histograms.py <a> <b>
-# example:
 python 1_2_histograms.py 20 40
 ```
 
-### Exercise 2 — Semi-join
-
-**2.1** Demo of the four implementations (sort-merge / hash semi-join & anti-semi-join) on small hardcoded test data:
+For the semi-joins, `2_1` is a demo of the four implementations on small hardcoded test data, `2_2` runs the sort-merge semi-join on the real data and takes the aircraft code as an argument, and `2_3` is the three-way join demo:
 
 ```bash
 python 2_1_semijoin.py
-```
-
-**2.2** Sort-merge semi-join on the real data: finds which airports are served by a given aircraft type:
-
-```bash
-python 2_2_semijoin.py <aircraft_type>
-# examples:
 python 2_2_semijoin.py 73H
-python 2_2_semijoin.py 320
-python 2_2_semijoin.py SU9
-python 2_2_semijoin.py 737
-```
-
-**2.3** Demo of three-way joins (pipelined merge join & three-way sort-merge join) on hardcoded data:
-
-```bash
 python 2_3_semijoin.py
 ```
+
+Other aircraft codes that work well as examples are 320, SU9 and 737.
 
 ## Author
 
