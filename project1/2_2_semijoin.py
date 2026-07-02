@@ -7,15 +7,15 @@ def load_airports(filename="airports.dat.txt"):
     try:
         with open(filename, 'r', encoding='utf-8') as thisfile:
             for line in thisfile:
-                kommatia = line.strip().split(',')
-                if len(kommatia) >= 1:
+                parts = line.strip().split(',')
+                if len(parts) >= 1:
                     cleaned = []
-                    for p in kommatia:
+                    for p in parts:
                         cleaned.append(p.strip('"'))
                     airports.append(tuple(cleaned))
-        print(f"Φορτώθηκαν {len(airports)} αεροδρόμια")
+        print(f"Loaded {len(airports)} airports")
     except FileNotFoundError:
-        print(f"Δεν βρέθηκε το αρχείο {filename}")
+        print(f"File {filename} not found")
     return airports
 
 def load_routes(filename="routes.dat.txt"):
@@ -26,9 +26,9 @@ def load_routes(filename="routes.dat.txt"):
                 parts = line.strip().split(',')
                 if len(parts) >= 9:
                     routes.append(tuple(parts))
-        print(f"Φορτώθηκαν {len(routes)} διαδρομές")
+        print(f"Loaded {len(routes)} routes")
     except FileNotFoundError:
-        print(f"Δεν βρέθηκε το αρχείο {filename}")
+        print(f"File {filename} not found")
     return routes
 
 
@@ -49,29 +49,29 @@ def sort_merge_semijoin(airports, routes, join_attr_airports=0, join_attr_routes
 
     airports_sorted = sorted(airports, key=get_airport_code)
     routes_sorted = sorted(routes, key=get_route_dest)
-    apotelesma = []
+    result = []
     i = j = 0
-    
+
     while i < len(airports_sorted) and j < len(routes_sorted):
         airport_code = get_airport_code(airports_sorted[i])
         route_dest = get_route_dest(routes_sorted[j])
-        
+
         if airport_code < route_dest:
             i += 1
         elif airport_code > route_dest:
             j += 1
-        else: 
+        else:
             current_code = airport_code
-            
+
             while i < len(airports_sorted) and airports_sorted[i][join_attr_airports] == current_code:
-                if airports_sorted[i] not in apotelesma:
-                    apotelesma.append(airports_sorted[i])
+                if airports_sorted[i] not in result:
+                    result.append(airports_sorted[i])
                 i += 1
-            
+
             while j < len(routes_sorted) and routes_sorted[j][join_attr_routes] == current_code:
                 j += 1
-    
-    return apotelesma
+
+    return result
 
 def print_airports(airports, title):
     print("\n" + title)
@@ -86,14 +86,14 @@ def print_airports(airports, title):
         print(i+1, "-", code, "-", name, "-", city, "-", country)
 
     print("------------------------------------------------------------------------------------------------")
-    print("Σύνολο:", len(airports))
+    print("Total:", len(airports))
 
 
 def main():
     if len(sys.argv) != 2:
-        print("\nΛάθος: Δεν δόθηκε τύπος αεροσκάφους!")
-        print("Χρήση: python 2_2_semijoin.py <τύπος_αεροσκάφους>")
-        print("Παραδείγματα:")
+        print("\nError: no aircraft type given!")
+        print("Usage: python 2_2_semijoin.py <aircraft_type>")
+        print("Examples:")
         print("python 2_2_semijoin.py 73H")
         print("python 2_2_semijoin.py 320")
         print("python 2_2_semijoin.py SU9")
@@ -101,29 +101,29 @@ def main():
         return
 
     aircraft_type = sys.argv[1]
-    print(f"\nΑναζήτηση για αεροσκάφη τύπου: {aircraft_type}")
+    print(f"\nSearching for aircraft type: {aircraft_type}")
 
     airports = load_airports()
     routes = load_routes()
 
     if len(airports) == 0 or len(routes) == 0:
-        print("\nΣφάλμα: Δεν φορτώθηκαν τα αρχεία!")
+        print("\nError: data files could not be loaded!")
         return
 
-    print(f"Αεροδρόμια: {len(airports)}")
-    print(f"Διαδρομές: {len(routes)}")
+    print(f"Airports: {len(airports)}")
+    print(f"Routes: {len(routes)}")
 
     filtered = filter_routes_by_aircraft_type(routes, aircraft_type)
-    print(f"Βρέθηκαν {len(filtered)} διαδρομές")
+    print(f"Found {len(filtered)} routes")
 
     if len(filtered) == 0:
-        print(f"\nΔεν υπάρχουν διαδρομές με τύπο {aircraft_type}")
+        print(f"\nNo routes operate aircraft type {aircraft_type}")
         return
 
-    print(f"\nΕκτέλεση semijoin (αεροδρόμια με φιλτραρισμένες διαδρομές)...")
+    print(f"\nRunning semijoin (airports against the filtered routes)...")
     result = sort_merge_semijoin(airports, filtered)
 
-    title = f"ΑΕΡΟΔΡΟΜΙΑ ΠΟΥ ΕΞΥΠΗΡΕΤΟΥΝΤΑΙ ΑΠΟ ΤΥΠΟ {aircraft_type}"
+    title = f"AIRPORTS SERVED BY AIRCRAFT TYPE {aircraft_type}"
     print_airports(result, title)
 
 

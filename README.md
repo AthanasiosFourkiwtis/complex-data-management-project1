@@ -1,65 +1,65 @@
 # MYE-041 — Project 1: Histograms & Semi-join
 
-Πρώτη εργασία στο μάθημα **ΜΥΕ-041 Διαχείριση Σύνθετων Δεδομένων**, Τμήμα Μηχανικών Η/Υ & Πληροφορικής, Πανεπιστήμιο Ιωαννίνων.
+First assignment for **MYE-041 Complex Data Management**, Department of Computer Science & Engineering, University of Ioannina.
 
-## Περιεχόμενα
+## Contents
 
-- `1_1_histograms.py`, `1_2_histograms.py` — Υπολογισμός ιστογραμμάτων (Άσκηση 1)
-- `2_1_semijoin.py`, `2_2_semijoin.py`, `2_3_semijoin.py` — Υλοποίηση semi-join (Άσκηση 2)
-- `airports.dat.txt`, `routes.dat.txt` — Δεδομένα εισόδου (OpenFlights)
-- `final_general.dat`, `final_general.col.txt` — Επιπλέον δεδομένα
-- `Anafora_ask1.pdf` — Αναφορά εργασίας
-- `Assignment-1.pdf` — Εκφώνηση
+- `1_1_histograms.py`, `1_2_histograms.py` — Histogram construction (Exercise 1)
+- `2_1_semijoin.py`, `2_2_semijoin.py`, `2_3_semijoin.py` — Semi-join implementations (Exercise 2)
+- `airports.dat.txt`, `routes.dat.txt` — Input data (OpenFlights)
+- `final_general.dat`, `final_general.col.txt` — Additional data
+- `Anafora_ask1.pdf` — Project report
+- `Assignment-1.pdf` — Assignment handout
 
-## Εκτέλεση
+## Usage
 
-Όλα τα scripts τρέχουν από τον φάκελο `project1/` (όπου βρίσκονται και τα data files):
+All scripts are meant to be run from the `project1/` directory, where the data files live:
 
 ```bash
 cd project1
 ```
 
-### Άσκηση 1 — Ιστογράμματα
+### Exercise 1 — Histograms
 
-**1.1** Υπολογισμός equi-width & equi-depth ιστογραμμάτων ηλικιών (10 bins) από το `final_general.dat`. Αποθηκεύει αποτελέσματα στο `histograms.txt`:
+**1.1** Builds equi-width and equi-depth histograms of ages (10 bins) from `final_general.dat` and writes the results to `histograms.txt`:
 
 ```bash
 python 1_1_histograms.py
 ```
 
-**1.2** Εκτίμηση πλήθους ηλικιών σε διάστημα `[a, b]` με χρήση των ιστογραμμάτων + σύγκριση με πραγματική τιμή. **Απαιτεί** να έχει τρέξει πρώτα το `1_1`:
+**1.2** Estimates how many ages fall within a range `[a, b]` using the histograms, and compares the estimate against the true count. **Requires** `1_1` to have been run first:
 
 ```bash
 python 1_2_histograms.py <a> <b>
-# παράδειγμα:
+# example:
 python 1_2_histograms.py 20 40
 ```
 
-### Άσκηση 2 — Semi-join
+### Exercise 2 — Semi-join
 
-**2.1** Demo τεσσάρων υλοποιήσεων (sort-merge / hash semijoin & antisemijoin) με μικρά hardcoded δεδομένα ελέγχου:
+**2.1** Demo of four implementations (sort-merge / hash semi-join & anti-semi-join) on small hardcoded test data:
 
 ```bash
 python 2_1_semijoin.py
 ```
 
-**2.2** Sort-merge semijoin πάνω σε πραγματικά δεδομένα: βρίσκει αεροδρόμια που εξυπηρετούν δεδομένο τύπο αεροσκάφους. Παίρνει 1 όρισμα τον κωδικό αεροσκάφους:
+**2.2** Sort-merge semi-join over real data: finds the airports served by a given aircraft type. Takes the aircraft code as its single argument:
 
 ```bash
 python 2_2_semijoin.py <aircraft_type>
-# παραδείγματα:
+# examples:
 python 2_2_semijoin.py 73H
 python 2_2_semijoin.py 320
 python 2_2_semijoin.py SU9
 python 2_2_semijoin.py 737
 ```
 
-**2.3** Demo three-way join (pipelined merge join & three-way sort-merge join) με hardcoded δεδομένα:
+**2.3** Demo of three-way joins (pipelined merge join & three-way sort-merge join) on hardcoded data:
 
 ```bash
 python 2_3_semijoin.py
 ```
 
-## Συγγραφέας
+## Author
 
-Αθανάσιος Φουρκιώτης (AM 4940)
+Athanasios Fourkiotis (student ID 4940)
