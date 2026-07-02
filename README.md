@@ -1,19 +1,19 @@
 # MYE-041 — Project 1: Histograms & Semi-join
 
-First assignment for **MYE-041 Complex Data Management**, Department of Computer Science & Engineering, University of Ioannina.
+First project for **MYE-041 Complex Data Management** (CSE, University of Ioannina).
 
-## Contents
+## What's in here
 
-- `1_1_histograms.py`, `1_2_histograms.py` — Histogram construction (Exercise 1)
-- `2_1_semijoin.py`, `2_2_semijoin.py`, `2_3_semijoin.py` — Semi-join implementations (Exercise 2)
-- `airports.dat.txt`, `routes.dat.txt` — Input data (OpenFlights)
-- `final_general.dat`, `final_general.col.txt` — Additional data
-- `Anafora_ask1.pdf` — Project report
-- `Assignment-1.pdf` — Assignment handout
+- `1_1_histograms.py`, `1_2_histograms.py` — histograms (Exercise 1)
+- `2_1_semijoin.py`, `2_2_semijoin.py`, `2_3_semijoin.py` — semi-join stuff (Exercise 2)
+- `airports.dat.txt`, `routes.dat.txt` — input data (OpenFlights)
+- `final_general.dat`, `final_general.col.txt` — extra data
+- `Anafora_ask1.pdf` — my report
+- `Assignment-1.pdf` — the assignment description
 
-## Usage
+## How to run
 
-All scripts are meant to be run from the `project1/` directory, where the data files live:
+Everything runs from inside `project1/`, that's where the data files are:
 
 ```bash
 cd project1
@@ -21,13 +21,13 @@ cd project1
 
 ### Exercise 1 — Histograms
 
-**1.1** Builds equi-width and equi-depth histograms of ages (10 bins) from `final_general.dat` and writes the results to `histograms.txt`:
+**1.1** Builds equi-width and equi-depth histograms of ages (10 bins) from `final_general.dat` and saves them to `histograms.txt`:
 
 ```bash
 python 1_1_histograms.py
 ```
 
-**1.2** Estimates how many ages fall within a range `[a, b]` using the histograms, and compares the estimate against the true count. **Requires** `1_1` to have been run first:
+**1.2** Estimates how many ages fall in a range `[a, b]` using the histograms and compares with the real count. You have to run `1_1` first:
 
 ```bash
 python 1_2_histograms.py <a> <b>
@@ -43,7 +43,7 @@ python 1_2_histograms.py 20 40
 python 2_1_semijoin.py
 ```
 
-**2.2** Sort-merge semi-join over real data: finds the airports served by a given aircraft type. Takes the aircraft code as its single argument:
+**2.2** Sort-merge semi-join on the real data: finds which airports are served by a given aircraft type. Takes the aircraft code as an argument:
 
 ```bash
 python 2_2_semijoin.py <aircraft_type>
